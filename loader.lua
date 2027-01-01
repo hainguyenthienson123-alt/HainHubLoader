@@ -16,7 +16,7 @@
 local GIST = "https://gist.githubusercontent.com/hainguyenthienson123-alt/"
 
 -- from the Junkie dashboard: the exact service and provider names, and "Copy user ID" under your account
-local JUNKIE = { Service = "hain", UserId = "1257354", Provider = "hain" }
+local JUNKIE = { Service = "Hain", UserId = "1257354", Provider = "Hain" }
 local DISCORD = "https://discord.gg/2md822Bkvz"
 local FILE_KEY = "hain_hub_junkie_key.txt"
 
