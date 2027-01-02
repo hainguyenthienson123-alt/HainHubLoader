@@ -22,6 +22,7 @@ local GAMES = {
 	{ Name = "Stand Out / Steel Block Run", Id = 8172250815, Script = "d3763ed0182694a27c8d2a44a37c221df00730643916677d7a1088f3ed7a0fe8" },
 	{ Name = "Operation Z-Day",            Id = 10774046818, Script = "b2f8325d5216ac4650774d9c405ce1e7d5092a1562ae62582895dd7d6756588c" },
 	{ Name = "Giant Battles",              Id = 5062884018,  Script = "02785e08887a4b063916f69819cb084773c8e9d6bebcdfaf895b30a3539f51a2" },
+	{ Name = "MAFIA",                      Id = 7497471789,  Script = "7d8fdbeaa2e62ee2790dc2be6224d3589701353cea22736fe2d873bc8e9a2384" },
 }
 
 -- problems go to the console and to a small message on screen (phone players have no console)
