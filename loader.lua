@@ -7,13 +7,9 @@
 --
 --  New game: add one line to GAMES. Id is the GameId (universe), not the PlaceId, so lobbies,
 --  missions, raids and the Steel Block Run world all count as the same game.
---  Link is the raw gist link without a commit hash, so an edited gist reaches everyone.
---
---  Junkie keys: fill in JUNKIE and put a game's public script token in its Script. That game then
---  asks for a Junkie key and runs the script from Junkie. With Script empty it runs from Link.
+--  Script is the public token of the script on Junkie, the long part of its "Copy loadstring" line.
+--  Everything else (the key, the script itself) comes from Junkie, so this file holds no secrets.
 --=====================================================================================
-
-local GIST = "https://gist.githubusercontent.com/hainguyenthienson123-alt/"
 
 -- from the Junkie dashboard: the exact service and provider names, and "Copy user ID" under your account
 local JUNKIE = { Service = "Hain", UserId = "1257354", Provider = "Hain" }
@@ -21,11 +17,11 @@ local DISCORD = "https://discord.gg/2md822Bkvz"
 local FILE_KEY = "hain_hub_junkie_key.txt"
 
 local GAMES = {
-	{ Name = "Flip for Profit",            Id = 10778051662, Script = "967153a1d8eb27d9760fb2212c4c0d1b94a5f0e184aa891d4e5e21ece5d30beb", Link = GIST .. "93c6fd84cf0dc107d56d248fc0935f89/raw/hain_hub-flipforprofit.lua" },
-	{ Name = "Demonology",                 Id = 6170143659,  Script = "e0b3dd1dabd52f53c20defb4787612c721da3538ca5df1b97ddba9ce56e16654", Link = GIST .. "9148bcef48c33f5b2a492971b1b77f18/raw" },
-	{ Name = "Stand Out / Steel Block Run", Id = 8172250815, Script = "d3763ed0182694a27c8d2a44a37c221df00730643916677d7a1088f3ed7a0fe8", Link = GIST .. "b1bae41253d762f6f6dfb117fd0f824c/raw/hain_hub-standout" },
-	{ Name = "Operation Z-Day",            Id = 10774046818, Script = "b2f8325d5216ac4650774d9c405ce1e7d5092a1562ae62582895dd7d6756588c", Link = GIST .. "b920613108de95a3472e01a570b78a74/raw/hain_hub-operationzday" },
-	{ Name = "Giant Battles",              Id = 5062884018,  Script = "02785e08887a4b063916f69819cb084773c8e9d6bebcdfaf895b30a3539f51a2", Link = GIST .. "cf4a77b1ec00d226c70059b96321ee22/raw/hain_hub-giantbattles" },
+	{ Name = "Flip for Profit",            Id = 10778051662, Script = "967153a1d8eb27d9760fb2212c4c0d1b94a5f0e184aa891d4e5e21ece5d30beb" },
+	{ Name = "Demonology",                 Id = 6170143659,  Script = "e0b3dd1dabd52f53c20defb4787612c721da3538ca5df1b97ddba9ce56e16654" },
+	{ Name = "Stand Out / Steel Block Run", Id = 8172250815, Script = "d3763ed0182694a27c8d2a44a37c221df00730643916677d7a1088f3ed7a0fe8" },
+	{ Name = "Operation Z-Day",            Id = 10774046818, Script = "b2f8325d5216ac4650774d9c405ce1e7d5092a1562ae62582895dd7d6756588c" },
+	{ Name = "Giant Battles",              Id = 5062884018,  Script = "02785e08887a4b063916f69819cb084773c8e9d6bebcdfaf895b30a3539f51a2" },
 }
 
 -- problems go to the console and to a small message on screen (phone players have no console)
@@ -77,23 +73,7 @@ if not entry then
 	return Say("No script for this game yet (GameId " .. tostring(game.GameId) .. ")")
 end
 
--- the script from the gist, for games that are not on Junkie yet
-local function RunLink()
-	-- the ?v= part stops executors from running an old saved copy
-	local body, why = Fetch(entry.Link .. "?v=" .. tostring(os.time()))
-	if not body then
-		return Say("Could not download " .. entry.Name .. ": " .. tostring(why))
-	end
-	if body:sub(1, 4) == "404:" then
-		return Say(entry.Name .. " is not online right now")
-	end
-	local run, err = loadstring(body, "=Hain Hub | " .. entry.Name)
-	if not run then
-		return Say("Could not start " .. entry.Name .. ": " .. tostring(err))
-	end
-	return run()
-end
-if entry.Script == "" or JUNKIE.Service == "" or JUNKIE.UserId == "" then return RunLink() end
+if entry.Script == "" then return Say(entry.Name .. " is not out yet") end
 
 ---------------------------------------------------------------- Junkie key
 local env = (getgenv and getgenv()) or _G
